@@ -1,0 +1,1 @@
+This is the working directory for my soon to be yt-dlp project.
