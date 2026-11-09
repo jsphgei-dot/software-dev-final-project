@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1698.0" height="764" viewBox="0 0 1698.0 764">
+<defs>
+<marker id="inh" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/></marker>
+<marker id="comp" viewBox="0 0 20 12" refX="19" refY="6" markerWidth="20" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L10,1 L19,6 L10,11 Z" fill="#c9ccd1" stroke="#c9ccd1"/></marker>
+<marker id="aggr" viewBox="0 0 20 12" refX="19" refY="6" markerWidth="20" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L10,1 L19,6 L10,11 Z" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/></marker>
+<marker id="dep" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c9ccd1" stroke-width="1.4"/></marker>
+<style>
+.nm { font: 14px sans-serif; text-anchor: middle; fill: #e3e5e8; }
+.st { font: 11px sans-serif; text-anchor: middle; fill: #a0a4ab; }
+.mb { font: 12px monospace; fill: #e3e5e8; }
+.lb { font: 12px monospace; text-anchor: middle; fill: #e3e5e8; }
+.tt { font: 18px sans-serif; fill: #e3e5e8; }
+</style>
+</defs>
+<rect width="100%" height="100%" fill="#1f2023"/>
+<text x="40" y="734" class="tt">YtDownloadium class diagram</text>
+<rect x="113.99999999999999" y="40" width="105.4" height="28" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="113.99999999999999" y="40" width="105.4" height="28" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="166.7" y="59" class="nm">Application</text>
+<rect x="423.69999999999993" y="40" width="112.80000000000001" height="28" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="423.69999999999993" y="40" width="112.80000000000001" height="28" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="480.0999999999999" y="59" class="nm">RoomDatabase</text>
+<rect x="744.5" y="40" width="149.8" height="28" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="744.5" y="40" width="149.8" height="28" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="819.4" y="59" class="nm">AppCompatActivity</text>
+<rect x="1299.6999999999998" y="40" width="83.2" height="28" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="1299.6999999999998" y="40" width="83.2" height="28" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="1341.2999999999997" y="59" class="nm">Fragment</text>
+<rect x="39.999999999999986" y="148" width="253.4" height="80" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="39.999999999999986" y="148" width="253.4" height="28" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="166.7" y="167" class="nm">DownloadiumApp</text>
+<text x="51.999999999999986" y="194" class="mb" xml:space="preserve">+linkRepository: LinkRepository</text>
+<line x1="39.999999999999986" y1="176" x2="293.4" y2="176" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="51.999999999999986" y="220" class="mb" xml:space="preserve">+onCreate()</text>
+<line x1="39.999999999999986" y1="202" x2="293.4" y2="202" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="357.09999999999997" y="148" width="246.0" height="94" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="357.09999999999997" y="148" width="246.0" height="42" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="480.09999999999997" y="165" class="st">&#171;abstract&#187;</text>
+<text x="480.09999999999997" y="181" class="nm">AppDatabase</text>
+<line x1="357.09999999999997" y1="190" x2="603.0999999999999" y2="190" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="369.09999999999997" y="234" class="mb" xml:space="preserve">+linkDao(): LinkDao {abstract}</text>
+<line x1="357.09999999999997" y1="216" x2="603.0999999999999" y2="216" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="666.8" y="148" width="305.2" height="80" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="666.8" y="148" width="305.2" height="28" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="819.4" y="167" class="nm">MainActivity</text>
+<text x="678.8" y="194" class="mb" xml:space="preserve">-binding: ActivityMainBinding</text>
+<line x1="666.8" y1="176" x2="972.0" y2="176" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="678.8" y="220" class="mb" xml:space="preserve">+onCreate(savedInstanceState: Bundle?)</text>
+<line x1="666.8" y1="202" x2="972.0" y2="202" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="1032.0" y="148" width="275.6" height="134" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="1032.0" y="148" width="275.6" height="28" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="1169.8" y="167" class="nm">HomeFragment</text>
+<text x="1044.0" y="194" class="mb" xml:space="preserve">-_binding: FragmentHomeBinding?</text>
+<text x="1044.0" y="212" class="mb" xml:space="preserve">-binding: FragmentHomeBinding</text>
+<line x1="1032.0" y1="176" x2="1307.6" y2="176" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="1044.0" y="238" class="mb" xml:space="preserve">+onCreateView(inflater, container,</text>
+<text x="1044.0" y="256" class="mb" xml:space="preserve">    savedInstanceState): View</text>
+<text x="1044.0" y="274" class="mb" xml:space="preserve">+onDestroyView()</text>
+<line x1="1032.0" y1="220" x2="1307.6" y2="220" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="1367.6" y="148" width="290.40000000000003" height="134" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="1367.6" y="148" width="290.40000000000003" height="28" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="1512.8" y="167" class="nm">DashboardFragment</text>
+<text x="1379.6" y="194" class="mb" xml:space="preserve">-_binding: FragmentDashboardBinding?</text>
+<text x="1379.6" y="212" class="mb" xml:space="preserve">-binding: FragmentDashboardBinding</text>
+<line x1="1367.6" y1="176" x2="1658.0" y2="176" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="1379.6" y="238" class="mb" xml:space="preserve">+onCreateView(inflater, container,</text>
+<text x="1379.6" y="256" class="mb" xml:space="preserve">    savedInstanceState): View</text>
+<text x="1379.6" y="274" class="mb" xml:space="preserve">+onDestroyView()</text>
+<line x1="1367.6" y1="220" x2="1658.0" y2="220" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="51.09999999999998" y="362" width="231.20000000000002" height="98" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="51.09999999999998" y="362" width="231.20000000000002" height="28" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="166.7" y="381" class="nm">LinkRepository</text>
+<text x="63.09999999999998" y="408" class="mb" xml:space="preserve">-dao: LinkDao</text>
+<text x="63.09999999999998" y="426" class="mb" xml:space="preserve">+links: LiveData&lt;List&lt;Link&gt;&gt;</text>
+<line x1="51.09999999999998" y1="390" x2="282.3" y2="390" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="63.09999999999998" y="452" class="mb" xml:space="preserve">+add(url: String) {suspend}</text>
+<line x1="51.09999999999998" y1="434" x2="282.3" y2="434" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="353.4" y="362" width="253.4" height="112" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="353.4" y="362" width="253.4" height="42" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="480.09999999999997" y="379" class="st">&#171;interface&#187;</text>
+<text x="480.09999999999997" y="395" class="nm">LinkDao</text>
+<line x1="353.4" y1="404" x2="606.8" y2="404" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="365.4" y="448" class="mb" xml:space="preserve">+getAll(): LiveData&lt;List&lt;Link&gt;&gt;</text>
+<text x="365.4" y="466" class="mb" xml:space="preserve">+insert(link: Link) {suspend}</text>
+<line x1="353.4" y1="430" x2="606.8" y2="430" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="259.59999999999997" y="554" width="127.60000000000001" height="130" fill="#1f2023" stroke="#c9ccd1" stroke-width="1.4"/>
+<rect x="259.59999999999997" y="554" width="127.60000000000001" height="42" fill="none" stroke="#c9ccd1" stroke-width="1.4"/>
+<text x="323.4" y="571" class="st">&#171;entity&#187;</text>
+<text x="323.4" y="587" class="nm">Link</text>
+<text x="271.59999999999997" y="614" class="mb" xml:space="preserve">+id: Long</text>
+<text x="271.59999999999997" y="632" class="mb" xml:space="preserve">+url: String</text>
+<text x="271.59999999999997" y="650" class="mb" xml:space="preserve">+addedAt: Long</text>
+<line x1="259.59999999999997" y1="596" x2="387.2" y2="596" stroke="#c9ccd1" stroke-width="1.4"/>
+<line x1="259.59999999999997" y1="658" x2="387.2" y2="658" stroke="#c9ccd1" stroke-width="1.4"/>
+<path d="M 166.7,148 L 166.7,68" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#inh)"/>
+<path d="M 480.09999999999997,148 L 480.0999999999999,68" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#inh)"/>
+<path d="M 819.4,148 L 819.4,68" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#inh)"/>
+<path d="M 1169.8,148 L 1169.8,108.0 L 1341.2999999999997,108.0 L 1341.2999999999997,68" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#inh)"/>
+<path d="M 1512.8,148 L 1512.8,108.0 L 1341.2999999999997,108.0 L 1341.2999999999997,68" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#inh)"/>
+<path d="M 166.7,362 L 166.7,228" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#comp)"/>
+<text x="200.7" y="322.0" class="lb">creates</text>
+<path d="M 353.4,402 L 282.3,402" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#aggr)"/>
+<text x="317.85" y="394" class="lb">dao</text>
+<path d="M 293.4,188 L 357.09999999999997,188" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#dep)"/>
+<text x="325.25" y="180" class="lb">builds</text>
+<path d="M 480.09999999999997,242 L 480.09999999999997,362" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#dep)"/>
+<text x="514.0999999999999" y="282.0" class="lb">provides</text>
+<path d="M 166.7,460 L 166.7,500.0 L 283.4,500.0 L 283.4,554" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#dep)"/>
+<path d="M 480.09999999999997,474 L 480.09999999999997,514.0 L 363.4,514.0 L 363.4,554" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#dep)"/>
+<path d="M 972.0,188 L 1032.0,188" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#dep)"/>
+<text x="1002.0" y="180" class="lb">hosts</text>
+<path d="M 819.4,228 L 819.4,312 L 1512.8,312 L 1512.8,282" fill="none" stroke="#c9ccd1" stroke-width="1.4" marker-end="url(#dep)"/>
+<text x="1166.1" y="304" class="lb">hosts</text>
+</svg>
