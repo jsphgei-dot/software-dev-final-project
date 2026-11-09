@@ -1,0 +1,14 @@
+# Start the share first with
+# adb shell am start -a android.intent.action.SEND -t text/plain --ez DRY_RUN true --es android.intent.extra.TEXT "https://youtu.be/dQw4w9WgXcQ" -n com.jsphgeiger.ytdownloadium/.ShareActivity
+# Then run maestro test -e ALBUM="Test Album" .maestro/audio_tags.yaml
+appId: com.jsphgeiger.ytdownloadium
+---
+- tapOn: "Audio"
+- assertVisible: "Album tags"
+- tapOn: "Album (optional)"
+- inputText: ${ALBUM}
+- hideKeyboard
+- tapOn:
+    id: "folderSpinner"
+- tapOn: "Artist / Album / 01 Title"
+- tapOn: "Download"

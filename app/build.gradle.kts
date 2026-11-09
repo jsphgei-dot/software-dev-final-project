@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.jsphgeiger.ytdownloadium"
-        minSdk = 26
+        minSdk = 30
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -30,6 +30,9 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+    packaging {
+        jniLibs.useLegacyPackaging = true
     }
     buildFeatures{
         viewBinding = true
@@ -52,4 +55,7 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.fragment.ktx)
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.youtubedl.library)
+    implementation(libs.youtubedl.ffmpeg)
 }

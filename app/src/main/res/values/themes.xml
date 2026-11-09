@@ -6,4 +6,9 @@
     </style>
 
     <style name="Theme.YtDownloadium" parent="Base.Theme.YtDownloadium" />
+
+    <style name="Theme.YtDownloadium.Share" parent="Base.Theme.YtDownloadium">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
 </resources>
