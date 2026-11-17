@@ -3,12 +3,14 @@ package com.jsphgeiger.ytdownloadium
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.work.Data
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.jsphgeiger.ytdownloadium.databinding.DialogTagsBinding
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.jsphgeiger.ytdownloadium.databinding.SheetDownloadBinding
 
 class ShareActivity : AppCompatActivity() {
 
@@ -29,34 +31,35 @@ class ShareActivity : AppCompatActivity() {
             return
         }
 
-        MaterialAlertDialogBuilder(this)
-            .setTitle("Download")
-            .setMessage(url)
-            .setPositiveButton("Audio") { _, _ -> showTags(url) }
-            .setNegativeButton("Video") { _, _ -> download(workDataOf("url" to url, "type" to "video")) }
-            .setOnCancelListener { finish() }
-            .show()
-    }
-
-    private fun showTags(url: String) {
-        val binding = DialogTagsBinding.inflate(layoutInflater)
+        val presets = resources.getStringArray(R.array.folder_presets)
+        val binding = SheetDownloadBinding.inflate(layoutInflater)
+        binding.urlText.text = url
         binding.separatorInput.setText(" - ")
-
-        MaterialAlertDialogBuilder(this)
-            .setTitle("Album tags")
-            .setView(binding.root)
-            .setPositiveButton("Download") { _, _ ->
-                download(workDataOf(
-                    "url" to url,
-                    "type" to "audio",
-                    "separator" to binding.separatorInput.text.toString(),
-                    "artistFirst" to binding.artistFirst.isChecked,
-                    "album" to binding.albumInput.text.toString().trim(),
-                    "folder" to binding.folderSpinner.selectedItemPosition
-                ))
+        binding.folderInput.setText(presets[0], false)
+        binding.typeGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked) {
+                binding.tagSection.isVisible = checkedId == R.id.audioButton
             }
-            .setOnCancelListener { finish() }
-            .show()
+        }
+
+        val sheet = BottomSheetDialog(this)
+        sheet.setContentView(binding.root)
+        sheet.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        sheet.setOnCancelListener { finish() }
+
+        binding.downloadButton.setOnClickListener {
+            val audio = binding.typeGroup.checkedButtonId == R.id.audioButton
+            sheet.dismiss()
+            download(workDataOf(
+                "url" to url,
+                "type" to if (audio) "audio" else "video",
+                "separator" to binding.separatorInput.text.toString(),
+                "artistFirst" to !binding.titleFirstSwitch.isChecked,
+                "album" to binding.albumInput.text.toString().trim(),
+                "folder" to presets.indexOf(binding.folderInput.text.toString())
+            ))
+        }
+        sheet.show()
     }
 
     private fun download(data: Data) {

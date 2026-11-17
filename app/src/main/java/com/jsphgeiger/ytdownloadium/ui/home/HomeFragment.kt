@@ -1,20 +1,19 @@
 package com.jsphgeiger.ytdownloadium.ui.home
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.recyclerview.widget.LinearLayoutManager
+import com.jsphgeiger.ytdownloadium.R
+import com.jsphgeiger.ytdownloadium.ShareActivity
 import com.jsphgeiger.ytdownloadium.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
-
-    private val viewModel: HomeViewModel by viewModels()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
@@ -24,17 +23,23 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val adapter = LinkAdapter()
-        binding.linkList.layoutManager = LinearLayoutManager(requireContext())
-        binding.linkList.adapter = adapter
+        binding.downloadButton.setOnClickListener {
+            val url = binding.urlInput.text.toString().trim()
+            if (!Regex("https?://\\S+").matches(url)) {
+                binding.urlLayout.error = getString(R.string.url_error)
+                return@setOnClickListener
+            }
+            binding.urlLayout.error = null
 
-        viewModel.links.observe(viewLifecycleOwner) { links ->
-            adapter.submitList(links)
+            // Opens the same download sheet that a share from YouTube opens
+            val intent = Intent(requireContext(), ShareActivity::class.java)
+                .setAction(Intent.ACTION_SEND)
+                .putExtra(Intent.EXTRA_TEXT, url)
+            startActivity(intent)
         }
 
-        binding.addButton.setOnClickListener {
-            viewModel.add(binding.urlInput.text.toString())
-            binding.urlInput.text.clear()
+        binding.urlInput.setOnEditorActionListener { _, _, _ ->
+            binding.downloadButton.performClick()
         }
     }
 

@@ -1,0 +1,19 @@
+# Checks the Home link field and that it opens the download sheet without downloading
+appId: com.jsphgeiger.ytdownloadium
+---
+- launchApp
+- tapOn:
+    id: "downloadButton"
+- assertVisible: "Enter a link that starts with http:// or https://"
+- tapOn: "Video or playlist link"
+- inputText: "https://youtu.be/jNQXAC9IVRw"
+- hideKeyboard
+- tapOn:
+    id: "downloadButton"
+- assertVisible: "https://youtu.be/jNQXAC9IVRw"
+- tapOn: "Video"
+- assertNotVisible: "Leave blank to keep the full title"
+- tapOn: "Audio"
+- assertVisible: "Leave blank to keep the full title"
+- back
+- assertVisible: "Video or playlist link"

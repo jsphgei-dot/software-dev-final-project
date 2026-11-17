@@ -1,14 +1,13 @@
-# Start the share first with
-# adb shell am start -a android.intent.action.SEND -t text/plain --ez DRY_RUN true --es android.intent.extra.TEXT "https://youtu.be/dQw4w9WgXcQ" -n com.jsphgeiger.ytdownloadium/.ShareActivity
-# Then run maestro test -e ALBUM="Test Album" .maestro/audio_tags.yaml
+# Fills the download sheet after a DRY_RUN share like
+# adb shell am start -a android.intent.action.SEND -t text/plain --ez DRY_RUN true --es android.intent.extra.TEXT URL -n com.jsphgeiger.ytdownloadium/.ShareActivity
 appId: com.jsphgeiger.ytdownloadium
 ---
-- tapOn: "Audio"
-- assertVisible: "Album tags"
+- assertVisible: "Leave blank to keep the full title"
 - tapOn: "Album (optional)"
 - inputText: ${ALBUM}
 - hideKeyboard
 - tapOn:
-    id: "folderSpinner"
+    id: "folderInput"
 - tapOn: "Artist / Album / 01 Title"
-- tapOn: "Download"
+- tapOn:
+    id: "downloadButton"
