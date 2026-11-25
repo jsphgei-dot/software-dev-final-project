@@ -7,6 +7,7 @@ import android.content.pm.ServiceInfo
 import android.os.Environment
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.preference.PreferenceManager
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
@@ -26,11 +27,14 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
         setForeground(ForegroundInfo(notificationId, notification("Starting download", 0), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC))
 
+        val prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext)
         return try {
             YoutubeDL.getInstance().init(applicationContext)
             FFmpeg.getInstance().init(applicationContext)
             // Bundled yt-dlp goes stale fast so check for a newer release before each download
-            runCatching { YoutubeDL.getInstance().updateYoutubeDL(applicationContext) }
+            if (prefs.getBoolean("update_ytdlp", true)) {
+                runCatching { YoutubeDL.getInstance().updateYoutubeDL(applicationContext) }
+            }
 
             val request = YoutubeDLRequest(url)
             // Keeps partial and thumbnail files in the app cache until the final file is moved out
@@ -40,7 +44,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             if (type == "audio") {
                 request.addOption("-o", FOLDER_PRESETS[inputData.getInt("folder", 0)])
                 request.addOption("-x")
-                request.addOption("--audio-format", "mp3")
+                request.addOption("--audio-format", prefs.getString("audio_format", "mp3")!!)
                 request.addOption("--embed-thumbnail")
                 request.addOption("--embed-metadata")
                 addTagOptions(request)
@@ -78,20 +82,47 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     private fun addTagOptions(request: YoutubeDLRequest) {
-        val separator = inputData.getString("separator") ?: ""
+        val separators = (inputData.getString("separator") ?: "").split(",").filter { it.isNotEmpty() }
+        val removeTexts = (inputData.getString("removeText") ?: "").split(",").map { it.trim() }.filter { it.isNotEmpty() }
         val album = inputData.getString("album") ?: ""
 
-        if (separator.isNotEmpty()) {
-            val pattern = if (inputData.getBoolean("artistFirst", true)) "%(artist)s$separator%(track)s" else "%(track)s$separator%(artist)s"
-            request.addOption("--parse-metadata", "title:$pattern")
+        if (inputData.getBoolean("removeBrackets", true)) {
+            removeFromTitle(request, """\s*(?:\([^)]*\)|\[[^\]]*\]|【[^】]*】)""")
         }
+        for (text in removeTexts) {
+            removeFromTitle(request, escapeRegex(text))
+        }
+        // Trims the ends and squeezes the double spaces left behind by removals
+        removeFromTitle(request, """^\s+|\s+$|(?<=\s)\s+""")
+
+        if (separators.isNotEmpty()) {
+            val parts = inputData.getIntArray("parts") ?: intArrayOf(0, 1)
+            val anySeparator = separators.joinToString("|") { escapeRegex(it) }
+            val groups = parts.map { part ->
+                val field = PART_FIELDS[part]
+                if (field == "skip") "(?:.+?)" else "(?P<$field>.+?)"
+            }
+            request.addOption("--parse-metadata", "title:^" + groups.joinToString("(?:$anySeparator)") + "$")
+        }
+        // Uses the channel name as artist and drops the Topic suffix from YouTube Music channels
+        request.addOption("--parse-metadata", "%(artist,uploader|)s:%(artist)s")
+        request.addOption("--parse-metadata", "artist:(?P<artist>.+?)(?: - Topic)?$")
         if (album.isNotEmpty()) {
             // Brackets stop yt-dlp from reading a one word album as a field name
             val escaped = album.replace("%", "%%").replace(":", "\\:")
             request.addOption("--parse-metadata", "[$escaped]:\\[(?P<album>.+)\\]")
         }
         request.addOption("--parse-metadata", "%(artist|)s:%(album_artist)s")
-        request.addOption("--parse-metadata", "%(playlist_index|)s:%(track_number)s")
+        request.addOption("--parse-metadata", "%(track_number,playlist_index|)s:%(track_number)s")
+    }
+
+    private fun removeFromTitle(request: YoutubeDLRequest, regex: String) {
+        request.addCommands(listOf("--replace-in-metadata", "title", regex, ""))
+    }
+
+    // Backslashes every symbol so yt-dlp matches the text literally
+    private fun escapeRegex(text: String): String {
+        return text.map { if (it.isLetterOrDigit()) "$it" else "\\$it" }.joinToString("")
     }
 
     private fun notification(text: String, progress: Int): Notification {
@@ -113,6 +144,9 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     companion object {
+        // yt-dlp field for each part_names choice in strings.xml
+        val PART_FIELDS = listOf("artist", "track", "album", "track_number", "skip")
+
         // Output templates for each folder_presets choice in strings.xml
         val FOLDER_PRESETS = listOf(
             "%(track,title)s.%(ext)s",

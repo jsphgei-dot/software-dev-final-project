@@ -12,8 +12,8 @@ appId: com.jsphgeiger.ytdownloadium
     id: "downloadButton"
 - assertVisible: "https://youtu.be/jNQXAC9IVRw"
 - tapOn: "Video"
-- assertNotVisible: "Leave blank to keep the full title"
+- assertNotVisible: "Remove text in brackets"
 - tapOn: "Audio"
-- assertVisible: "Leave blank to keep the full title"
+- assertVisible: "Remove text in brackets"
 - back
 - assertVisible: "Video or playlist link"

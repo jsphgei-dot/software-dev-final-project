@@ -1,0 +1,19 @@
+# Sets the title parts to Artist then Album then Title after a DRY_RUN share
+appId: com.jsphgeiger.ytdownloadium
+---
+- assertNotVisible: "Add part"
+- tapOn:
+    id: "separatorInput"
+- inputText: " - "
+- hideKeyboard
+- assertNotVisible: "Remove part"
+- tapOn:
+    text: "Title"
+    index: 0
+- tapOn: "Album"
+- tapOn: "Add part"
+- assertVisible: "Remove part"
+- tapOn: "Skip"
+- tapOn: "Title"
+- tapOn:
+    id: "downloadButton"

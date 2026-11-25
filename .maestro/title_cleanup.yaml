@@ -1,0 +1,13 @@
+# Removes a word and splits at either separator after a DRY_RUN share of the Rick Astley video
+appId: com.jsphgeiger.ytdownloadium
+---
+- tapOn:
+    id: "removeInput"
+- inputText: "Never"
+- tapOn:
+    id: "separatorInput"
+- inputText: " | , - "
+- hideKeyboard
+- assertVisible: "Add part"
+- tapOn:
+    id: "downloadButton"

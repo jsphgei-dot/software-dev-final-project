@@ -1,20 +1,72 @@
 <resources>
     <string name="app_name">Yt Downloadium</string>
     <string name="title_home">Home</string>
-    <string name="title_dashboard">Dashboard</string>
+    <string name="title_settings">Settings</string>
     <string name="url_hint">Video or playlist link</string>
     <string name="url_error">Enter a link that starts with http:// or https://</string>
     <string name="download">Download</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
     <string name="separator_hint">Title separator</string>
-    <string name="separator_helper">Leave blank to keep the full title</string>
-    <string name="title_first">Title comes before artist</string>
+    <string name="separator_helper">Separate several with commas, leave blank to keep the full title</string>
+    <string name="remove_brackets">Remove text in brackets</string>
+    <string name="remove_text_hint">Also remove</string>
+    <string name="remove_text_helper">Separate several with commas</string>
+    <string name="part_hint">Part %1$d</string>
+    <string name="add_part">Add part</string>
+    <string name="remove_part">Remove part</string>
+    <string-array name="part_names">
+        <item>Artist</item>
+        <item>Title</item>
+        <item>Album</item>
+        <item>Track number</item>
+        <item>Skip</item>
+    </string-array>
     <string name="album_hint">Album (optional)</string>
     <string name="folder_label">Folders in Music/Downloadium</string>
     <string-array name="folder_presets">
         <item>Title</item>
         <item>Artist / Title</item>
         <item>Artist / Album / 01 Title</item>
+    </string-array>
+    <string name="general">General</string>
+    <string name="default_type">Download type</string>
+    <string name="title_layout">Title layout</string>
+    <string name="default_separator">Title separator</string>
+    <string name="default_folder">Folder layout</string>
+    <string name="update_ytdlp">Update yt-dlp before each download</string>
+    <string name="update_ytdlp_summary">Turn off to start downloads faster</string>
+    <string name="audio_format">Audio format</string>
+    <!-- Opus and flac thumbnails need mutagen in yt-dlp so test those before adding them -->
+    <string-array name="audio_formats">
+        <item>mp3</item>
+        <item>m4a</item>
+    </string-array>
+    <string-array name="types">
+        <item>@string/audio</item>
+        <item>@string/video</item>
+    </string-array>
+    <string-array name="type_values">
+        <item>audio</item>
+        <item>video</item>
+    </string-array>
+    <string-array name="title_layouts">
+        <item>Full title</item>
+        <item>Artist, Title</item>
+        <item>Title, Artist</item>
+        <item>Artist, Album, Title</item>
+        <item>Track number, Title</item>
+    </string-array>
+    <string-array name="title_layout_values">
+        <item>full</item>
+        <item>0,1</item>
+        <item>1,0</item>
+        <item>0,2,1</item>
+        <item>3,1</item>
+    </string-array>
+    <string-array name="folder_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
     </string-array>
 </resources>

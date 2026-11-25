@@ -2,7 +2,7 @@
 # adb shell am start -a android.intent.action.SEND -t text/plain --ez DRY_RUN true --es android.intent.extra.TEXT URL -n com.jsphgeiger.ytdownloadium/.ShareActivity
 appId: com.jsphgeiger.ytdownloadium
 ---
-- assertVisible: "Leave blank to keep the full title"
+- assertVisible: "Remove text in brackets"
 - tapOn: "Album (optional)"
 - inputText: ${ALBUM}
 - hideKeyboard

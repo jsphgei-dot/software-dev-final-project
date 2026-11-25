@@ -1,0 +1,30 @@
+# Changes the defaults in Settings and checks that a share opens the sheet with them
+appId: com.jsphgeiger.ytdownloadium
+---
+- launchApp
+- tapOn: "Settings"
+- tapOn: "Download type"
+- tapOn: "Video"
+- assertVisible: "Video"
+- tapOn: "Title layout"
+- tapOn: "Artist, Album, Title"
+- tapOn: "Folder layout"
+- tapOn: "Artist / Title"
+- tapOn: "Home"
+- tapOn: "Video or playlist link"
+- inputText: "https://youtu.be/jNQXAC9IVRw"
+- hideKeyboard
+- tapOn:
+    id: "downloadButton"
+- assertNotVisible: "Add part"
+- tapOn: "Audio"
+- assertVisible: "Part 3"
+- assertVisible: "Artist / Title"
+- back
+- tapOn: "Settings"
+- tapOn: "Download type"
+- tapOn: "Audio"
+- tapOn: "Title layout"
+- tapOn: "Full title"
+- tapOn: "Folder layout"
+- tapOn: "Title"

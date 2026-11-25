@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/general">
+
+        <ListPreference
+            app:defaultValue="audio"
+            app:entries="@array/types"
+            app:entryValues="@array/type_values"
+            app:key="type"
+            app:iconSpaceReserved="false"
+            app:title="@string/default_type"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="update_ytdlp"
+            app:summary="@string/update_ytdlp_summary"
+            app:iconSpaceReserved="false"
+            app:title="@string/update_ytdlp" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/audio">
+
+        <ListPreference
+            app:defaultValue="mp3"
+            app:entries="@array/audio_formats"
+            app:entryValues="@array/audio_formats"
+            app:key="audio_format"
+            app:iconSpaceReserved="false"
+            app:title="@string/audio_format"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="remove_brackets"
+            app:iconSpaceReserved="false"
+            app:title="@string/remove_brackets" />
+
+        <EditTextPreference
+            app:key="remove_text"
+            app:iconSpaceReserved="false"
+            app:title="@string/remove_text_hint"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            app:defaultValue="full"
+            app:entries="@array/title_layouts"
+            app:entryValues="@array/title_layout_values"
+            app:key="title_layout"
+            app:iconSpaceReserved="false"
+            app:title="@string/title_layout"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            app:defaultValue=" - "
+            app:key="separator"
+            app:iconSpaceReserved="false"
+            app:title="@string/default_separator"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            app:defaultValue="0"
+            app:entries="@array/folder_presets"
+            app:entryValues="@array/folder_values"
+            app:key="folder"
+            app:iconSpaceReserved="false"
+            app:title="@string/default_folder"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>
