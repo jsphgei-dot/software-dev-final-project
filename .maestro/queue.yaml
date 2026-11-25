@@ -1,0 +1,8 @@
+# Opens Queue from the Home top bar and checks the empty state when nothing is downloading
+appId: com.jsphgeiger.ytdownloadium
+---
+- launchApp
+- tapOn: "Queue"
+- assertVisible: "Nothing downloading"
+- tapOn: "Navigate up"
+- assertVisible: "Video or playlist link"

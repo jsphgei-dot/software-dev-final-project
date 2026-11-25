@@ -15,6 +15,11 @@
         android:label="@string/title_settings" />
 
     <fragment
+        android:id="@+id/navigation_queue"
+        android:name="com.jsphgeiger.ytdownloadium.ui.queue.QueueFragment"
+        android:label="@string/title_queue" />
+
+    <fragment
         android:id="@+id/navigation_history"
         android:name="com.jsphgeiger.ytdownloadium.ui.history.HistoryFragment"
         android:label="@string/title_history" />

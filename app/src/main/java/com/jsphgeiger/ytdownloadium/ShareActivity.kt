@@ -100,6 +100,8 @@ class ShareActivity : AppCompatActivity() {
             .build()
         val request = OneTimeWorkRequestBuilder<DownloadWorker>()
             .setInputData(input)
+            .addTag(DownloadWorker.TAG)
+            .addTag(DownloadWorker.URL_TAG + data.getString("url"))
             .build()
         WorkManager.getInstance(this).enqueue(request)
         finish()

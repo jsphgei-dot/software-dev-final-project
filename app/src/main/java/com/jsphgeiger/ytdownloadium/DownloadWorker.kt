@@ -11,6 +11,7 @@ import androidx.preference.PreferenceManager
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
+import androidx.work.workDataOf
 import com.jsphgeiger.ytdownloadium.data.HistoryItem
 import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
@@ -66,11 +67,14 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val printWhen = if (dryRun) "video" else "after_move"
             request.addCommands(listOf("--print-to-file", "$printWhen:%(title)s\t%(filepath,_filename)s", historyFile.absolutePath))
 
+            if (isStopped) return Result.failure()
             var lastPercent = -1
-            val response = YoutubeDL.getInstance().execute(request) { progress, _, _ ->
+            // The queue screen stops the yt-dlp process by this work id
+            val response = YoutubeDL.getInstance().execute(request, id.toString()) { progress, _, _ ->
                 if (progress.toInt() != lastPercent) {
                     lastPercent = progress.toInt()
                     notificationManager.notify(notificationId, notification("Downloading $type", lastPercent))
+                    setProgressAsync(workDataOf("progress" to lastPercent))
                 }
             }
 
@@ -89,7 +93,10 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             notificationManager.notify(notificationId + 1, finishedNotification("Download finished"))
             Result.success()
+        } catch (e: YoutubeDL.CanceledException) {
+            Result.failure()
         } catch (e: Exception) {
+            if (isStopped) return Result.failure()
             notificationManager.notify(notificationId + 1, finishedNotification("Download failed: ${e.message}"))
             Result.failure()
         }
@@ -158,6 +165,9 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     companion object {
+        const val TAG = "download"
+        const val URL_TAG = "url:"
+
         // yt-dlp field for each part_names choice in strings.xml
         val PART_FIELDS = listOf("artist", "track", "album", "track_number", "skip")
 
