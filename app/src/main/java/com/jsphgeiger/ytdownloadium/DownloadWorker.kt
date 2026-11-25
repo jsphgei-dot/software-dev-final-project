@@ -11,6 +11,7 @@ import androidx.preference.PreferenceManager
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
+import com.jsphgeiger.ytdownloadium.data.HistoryItem
 import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
@@ -60,6 +61,10 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
                 request.addOption("--print", "%(track_number)s | %(artist)s | %(track)s | %(album)s")
                 request.addOption("--print", "filename")
             }
+            // Writes one title and path line per finished file for the history list
+            val historyFile = File(applicationContext.cacheDir, "history-$id.txt")
+            val printWhen = if (dryRun) "video" else "after_move"
+            request.addCommands(listOf("--print-to-file", "$printWhen:%(title)s\t%(filepath,_filename)s", historyFile.absolutePath))
 
             var lastPercent = -1
             val response = YoutubeDL.getInstance().execute(request) { progress, _, _ ->
@@ -71,6 +76,15 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             if (dryRun) {
                 Log.i("DownloadWorker", "Dry run album=[${inputData.getString("album")}]\n${response.out}\n${response.err}")
+            }
+
+            val historyDao = (applicationContext as DownloadiumApp).database.historyDao()
+            if (historyFile.exists()) {
+                historyDao.insertAll(historyFile.readLines().map { line ->
+                    val (title, path) = line.split("\t", limit = 2)
+                    HistoryItem(title = title, type = type, path = path, dryRun = dryRun)
+                })
+                historyFile.delete()
             }
 
             notificationManager.notify(notificationId + 1, finishedNotification("Download finished"))

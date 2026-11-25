@@ -2,6 +2,11 @@
     <string name="app_name">Yt Downloadium</string>
     <string name="title_home">Home</string>
     <string name="title_settings">Settings</string>
+    <string name="title_history">History</string>
+    <string name="title_downloadium">Downloadium</string>
+    <string name="history_empty">No downloads yet</string>
+    <string name="history_detail">%1$s · %2$s</string>
+    <string name="dry_run_detail">Dry run · %1$s · %2$s</string>
     <string name="url_hint">Video or playlist link</string>
     <string name="url_error">Enter a link that starts with http:// or https://</string>
     <string name="download">Download</string>

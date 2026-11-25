@@ -1,0 +1,10 @@
+# Opens History from the Home top bar after a dry run and checks the row
+appId: com.jsphgeiger.ytdownloadium
+---
+- launchApp
+- assertVisible: "Downloadium"
+- tapOn: "History"
+- assertVisible: "Rick Astley.*"
+- assertVisible: "Dry run.*"
+- tapOn: "Navigate up"
+- assertVisible: "Video or playlist link"
