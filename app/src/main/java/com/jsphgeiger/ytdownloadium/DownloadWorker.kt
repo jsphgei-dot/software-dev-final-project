@@ -145,7 +145,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
         }
         // Uses the channel name as artist and drops the Topic suffix from YouTube Music channels
         request.addOption("--parse-metadata", "%(artist,uploader|)s:%(artist)s")
-        request.addOption("--parse-metadata", "artist:(?P<artist>.+?)(?: - Topic)?$")
+        request.addOption("--parse-metadata", "%(artist|)s:(?P<artist>.+?)(?: - Topic)?$")
         if (album.isNotEmpty()) {
             // Brackets stop yt-dlp from reading a one word album as a field name
             val escaped = album.replace("%", "%%").replace(":", "\\:")
