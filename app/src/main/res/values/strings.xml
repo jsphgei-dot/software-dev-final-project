@@ -45,6 +45,8 @@
     <string name="default_folder">Folder layout</string>
     <string name="update_ytdlp">Update yt-dlp before each download</string>
     <string name="update_ytdlp_summary">Turn off to start downloads faster</string>
+    <string name="po_token">Generate YouTube PO tokens</string>
+    <string name="po_token_summary">Helps YouTube downloads avoid bot checks. Adds about a second before each one.</string>
     <string name="audio_format">Audio format</string>
     <!-- Opus and flac thumbnails need mutagen in yt-dlp so test those before adding them -->
     <string-array name="audio_formats">

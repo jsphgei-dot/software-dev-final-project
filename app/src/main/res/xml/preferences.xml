@@ -21,6 +21,13 @@
             app:iconSpaceReserved="false"
             app:title="@string/update_ytdlp" />
 
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:key="po_token"
+            app:summary="@string/po_token_summary"
+            app:iconSpaceReserved="false"
+            app:title="@string/po_token" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

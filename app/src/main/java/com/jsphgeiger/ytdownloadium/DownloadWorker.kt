@@ -4,6 +4,7 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.ServiceInfo
+import android.net.Uri
 import android.os.Environment
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -66,6 +67,17 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val historyFile = File(applicationContext.cacheDir, "history-$id.txt")
             val printWhen = if (dryRun) "video" else "after_move"
             request.addCommands(listOf("--print-to-file", "$printWhen:%(title)s\t%(filepath,_filename)s", historyFile.absolutePath))
+
+            val host = Uri.parse(url).host ?: ""
+            if (prefs.getBoolean("po_token", true) && (host == "youtu.be" || host.endsWith("youtube.com"))) {
+                try {
+                    val tokens = PoToken.generate(applicationContext)
+                    request.addOption("--extractor-args", "youtube:po_token=web.gvs+${tokens.streamingToken};visitor_data=${tokens.visitorData};player_skip=webpage,configs")
+                } catch (e: Exception) {
+                    if (isStopped) throw e
+                    Log.w("DownloadWorker", "PO token generation failed so the download runs without one", e)
+                }
+            }
 
             if (isStopped) return Result.failure()
             var lastPercent = -1
