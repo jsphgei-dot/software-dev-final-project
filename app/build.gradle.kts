@@ -60,3 +60,8 @@ dependencies {
     implementation(libs.youtubedl.library)
     implementation(libs.youtubedl.ffmpeg)
 }
+
+// Builds the test classes jar when an editor imports the project through Gradle
+tasks.matching { it.name == "prepareKotlinIdeaImport" }.configureEach {
+    dependsOn("bundleDebugClassesToCompileJar")
+}
