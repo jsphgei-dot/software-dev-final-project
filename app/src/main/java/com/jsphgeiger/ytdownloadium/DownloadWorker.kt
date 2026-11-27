@@ -17,6 +17,7 @@ import com.jsphgeiger.ytdownloadium.data.HistoryItem
 import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
+import kotlinx.coroutines.CancellationException
 import java.io.File
 
 class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
@@ -31,6 +32,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
         setForeground(ForegroundInfo(notificationId, notification("Starting download", 0), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC))
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+        val tempDir = File(applicationContext.cacheDir, "download-$id")
         return try {
             YoutubeDL.getInstance().init(applicationContext)
             FFmpeg.getInstance().init(applicationContext)
@@ -41,7 +43,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
             val request = YoutubeDLRequest(url)
             // Keeps partial and thumbnail files in the app cache until the final file is moved out
-            request.addOption("-P", "temp:" + applicationContext.cacheDir.absolutePath)
+            request.addOption("-P", "temp:" + tempDir.absolutePath)
             val baseFolder = if (type == "audio") Environment.DIRECTORY_MUSIC else Environment.DIRECTORY_DOWNLOADS
             request.addOption("-P", File(Environment.getExternalStoragePublicDirectory(baseFolder), "Downloadium").absolutePath)
             if (type == "audio") {
@@ -107,10 +109,14 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             Result.success()
         } catch (e: YoutubeDL.CanceledException) {
             Result.failure()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             if (isStopped) return Result.failure()
             notificationManager.notify(notificationId + 1, finishedNotification("Download failed: ${e.message}"))
             Result.failure()
+        } finally {
+            tempDir.deleteRecursively()
         }
     }
 
