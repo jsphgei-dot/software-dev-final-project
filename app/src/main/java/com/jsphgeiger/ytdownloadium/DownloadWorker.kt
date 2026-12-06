@@ -74,7 +74,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             if (prefs.getBoolean("po_token", true) && (host == "youtu.be" || host.endsWith("youtube.com"))) {
                 try {
                     val tokens = PoToken.generate(applicationContext)
-                    request.addOption("--extractor-args", "youtube:po_token=web.gvs+${tokens.streamingToken};visitor_data=${tokens.visitorData};player_skip=webpage,configs")
+                    request.addOption("--extractor-args", "youtube:po_token=web.gvs+${tokens.streamingToken};visitor_data=${tokens.visitorData};player_skip=webpage")
                 } catch (e: Exception) {
                     if (isStopped) throw e
                     Log.w("DownloadWorker", "PO token generation failed so the download runs without one", e)
