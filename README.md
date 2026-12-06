@@ -1,14 +1,20 @@
-This is the working directory for my soon to be yt-dlp project.
+Yt Downloadium
 
-please reference Project Project Progress Report-2.docx for progress updates. You can find the text here for the official progress report as well:
+Joseph Geiger
 
-Team 1: Youtube Downloader (Downloadium)
+josgeig@csu.fullerton.edu
 
-Team members Name: Joseph Geiger
+Yt Downloadium is an Android app that downloads YouTube videos as audio or video files. A link can be pasted on the Home screen or shared from YouTube, ReVanced or Morphe. Audio downloads can be tagged with artist, title, album and track number from the video title.
 
-Contributions: First, I initialized the app through android studio’s default bottom bar views preset, then I built the app framework, using views through android studio’s built in tools. I’m going to continue doing this method of building the app’s structure and I will see if I can hone in on a design that looks good and is easily extendable this way. I’m still yet to implement the actual downloading logic through python. I added screens, connected them together and got the app to compile with multiple screens in it.
+Requirements
 
-<img width="1080" height="2400" alt="Screenshot_20261012_194315" src="https://github.com/user-attachments/assets/0226032c-873a-467b-b262-2d10cf0247e7" />
+Android Studio with JDK 17 or newer, and an Android 11 or newer phone or emulator.
 
-<img width="1080" height="2400" alt="Screenshot_20261012_194332" src="https://github.com/user-attachments/assets/5ec025a3-3004-4b57-b9b5-c5c2c6b5ed52" />
+Run
 
+1. Open the project folder in Android Studio and let Gradle sync.
+2. Select the app configuration and a device, then press Run. From a terminal, ./gradlew installDebug builds and installs the app on the connected device.
+
+Tests
+
+With Maestro installed and the app on a running emulator, maestro test .maestro runs the automated test flows.
