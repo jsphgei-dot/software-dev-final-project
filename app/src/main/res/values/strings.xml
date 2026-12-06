@@ -10,6 +10,8 @@
     <string name="cancel_download">Cancel download</string>
     <string name="history_empty">No downloads yet</string>
     <string name="history_detail">%1$s · %2$s</string>
+    <string name="file_missing">File not found</string>
+    <string name="no_player">No app can play this file</string>
     <string name="dry_run_detail">Dry run · %1$s · %2$s</string>
     <string name="url_hint">Video or playlist link</string>
     <string name="url_error">Enter a link that starts with http:// or https://</string>
