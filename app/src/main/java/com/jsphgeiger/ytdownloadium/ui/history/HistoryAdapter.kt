@@ -1,10 +1,15 @@
 package com.jsphgeiger.ytdownloadium.ui.history
 
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.os.Environment
+import android.provider.DocumentsContract
 import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.PopupMenu
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.recyclerview.widget.DiffUtil
@@ -47,6 +52,28 @@ class HistoryAdapter : ListAdapter<HistoryItem, HistoryAdapter.HistoryViewHolder
             } catch (e: ActivityNotFoundException) {
                 Toast.makeText(context, R.string.no_player, Toast.LENGTH_SHORT).show()
             }
+        }
+        holder.binding.moreButton.setOnClickListener { button ->
+            val menu = PopupMenu(context, button)
+            menu.inflate(R.menu.history_item_menu)
+            menu.setOnMenuItemClickListener {
+                openFolder(context, File(item.path).parentFile!!)
+                true
+            }
+            menu.show()
+        }
+    }
+
+    private fun openFolder(context: Context, folder: File) {
+        // Opens the folder by plain path in file managers like File Manager+
+        val folderIntent = Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(folder.path), "resource/folder")
+        try {
+            context.startActivity(folderIntent)
+        } catch (e: ActivityNotFoundException) {
+            // The Files app opens a folder from its storage document ID which is primary plus the path under shared storage
+            val relative = folder.path.removePrefix(Environment.getExternalStorageDirectory().path + "/")
+            val uri = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:$relative")
+            context.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, DocumentsContract.Document.MIME_TYPE_DIR))
         }
     }
 
