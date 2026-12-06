@@ -46,6 +46,7 @@
     <string name="default_type">Download type</string>
     <string name="location">Download location</string>
     <string name="delete">Delete</string>
+    <string name="open_youtube">Open on YouTube</string>
     <string name="delete_title">Delete download?</string>
     <string name="delete_message">This deletes the file from your phone and removes it from History.</string>
     <string name="delete_failed">Could not delete the file</string>

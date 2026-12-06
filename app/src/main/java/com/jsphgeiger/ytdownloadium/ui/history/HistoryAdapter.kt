@@ -56,9 +56,11 @@ class HistoryAdapter(private val onDelete: (HistoryItem) -> Unit) : ListAdapter<
         holder.binding.moreButton.setOnClickListener { button ->
             val menu = PopupMenu(context, button)
             menu.inflate(R.menu.history_item_menu)
+            menu.menu.findItem(R.id.open_youtube).isVisible = item.url.isNotEmpty()
             menu.setOnMenuItemClickListener { menuItem ->
                 when (menuItem.itemId) {
                     R.id.open_folder -> openFolder(context, File(item.path).parentFile!!)
+                    R.id.open_youtube -> context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(item.url)))
                     R.id.delete -> onDelete(item)
                 }
                 true

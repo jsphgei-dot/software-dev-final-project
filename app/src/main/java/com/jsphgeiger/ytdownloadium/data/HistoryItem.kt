@@ -1,5 +1,6 @@
 package com.jsphgeiger.ytdownloadium.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -10,5 +11,6 @@ data class HistoryItem(
     val type: String,
     val path: String,
     val dryRun: Boolean,
-    val finishedAt: Long = System.currentTimeMillis()
+    val finishedAt: Long = System.currentTimeMillis(),
+    @ColumnInfo(defaultValue = "") val url: String = ""
 )

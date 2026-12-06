@@ -68,6 +68,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             } else {
                 request.addOption("-o", "%(title)s.%(ext)s")
                 request.addOption("-f", "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best")
+                request.addOption("--embed-metadata")
             }
 
             // Dry run prints each track's tags and path to logcat without downloading
@@ -80,7 +81,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             // Writes one title and path line per finished file for the history list
             val historyFile = File(applicationContext.cacheDir, "history-$id.txt")
             val printWhen = if (dryRun) "video" else "after_move"
-            request.addCommands(listOf("--print-to-file", "$printWhen:%(title)s\t%(filepath,_filename)s", historyFile.absolutePath))
+            request.addCommands(listOf("--print-to-file", "$printWhen:%(title)s\t%(webpage_url)s\t%(filepath,_filename)s", historyFile.absolutePath))
 
             val host = Uri.parse(url).host ?: ""
             if (prefs.getBoolean("po_token", true) && (host == "youtu.be" || host.endsWith("youtube.com"))) {
@@ -111,8 +112,8 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             val historyDao = (applicationContext as DownloadiumApp).database.historyDao()
             if (historyFile.exists()) {
                 historyDao.insertAll(historyFile.readLines().map { line ->
-                    val (title, path) = line.split("\t", limit = 2)
-                    HistoryItem(title = title, type = type, path = path, dryRun = dryRun)
+                    val (title, link, path) = line.split("\t", limit = 3)
+                    HistoryItem(title = title, type = type, path = path, dryRun = dryRun, url = link)
                 })
                 historyFile.delete()
             }
