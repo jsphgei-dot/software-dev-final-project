@@ -19,6 +19,7 @@
         android:theme="@style/Theme.YtDownloadium">
         <activity
             android:name=".MainActivity"
+            android:screenOrientation="portrait"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -29,6 +30,7 @@
         </activity>
         <activity
             android:name=".ShareActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="true"
             android:excludeFromRecents="true"
             android:theme="@style/Theme.YtDownloadium.Share">
