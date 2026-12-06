@@ -2,12 +2,14 @@ package com.jsphgeiger.ytdownloadium
 
 import android.app.Notification
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
 import android.content.pm.ServiceInfo
 import android.net.Uri
 import android.os.Environment
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.navigation.NavDeepLinkBuilder
 import androidx.preference.PreferenceManager
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
@@ -24,6 +26,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
 
     private val notificationManager = context.getSystemService(NotificationManager::class.java)
     private val notificationId = id.hashCode()
+    private val queueIntent by lazy { openScreen(R.id.navigation_queue) }
 
     override suspend fun doWork(): Result {
         val url = inputData.getString("url") ?: return Result.failure()
@@ -171,6 +174,7 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             .setContentText(text)
             .setProgress(100, progress, progress == 0)
             .setOngoing(true)
+            .setContentIntent(queueIntent)
             .build()
     }
 
@@ -179,7 +183,16 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
             .setContentTitle("Downloadium")
             .setContentText(text)
+            .setContentIntent(openScreen(R.id.navigation_history))
+            .setAutoCancel(true)
             .build()
+    }
+
+    private fun openScreen(destination: Int): PendingIntent {
+        return NavDeepLinkBuilder(applicationContext)
+            .setGraph(R.navigation.mobile_navigation)
+            .setDestination(destination)
+            .createPendingIntent()
     }
 
     companion object {
