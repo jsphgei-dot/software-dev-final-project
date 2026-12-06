@@ -20,7 +20,7 @@ import com.jsphgeiger.ytdownloadium.data.HistoryItem
 import com.jsphgeiger.ytdownloadium.databinding.ItemHistoryBinding
 import java.io.File
 
-class HistoryAdapter : ListAdapter<HistoryItem, HistoryAdapter.HistoryViewHolder>(DIFF) {
+class HistoryAdapter(private val onDelete: (HistoryItem) -> Unit) : ListAdapter<HistoryItem, HistoryAdapter.HistoryViewHolder>(DIFF) {
 
     class HistoryViewHolder(val binding: ItemHistoryBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -56,8 +56,11 @@ class HistoryAdapter : ListAdapter<HistoryItem, HistoryAdapter.HistoryViewHolder
         holder.binding.moreButton.setOnClickListener { button ->
             val menu = PopupMenu(context, button)
             menu.inflate(R.menu.history_item_menu)
-            menu.setOnMenuItemClickListener {
-                openFolder(context, File(item.path).parentFile!!)
+            menu.setOnMenuItemClickListener { menuItem ->
+                when (menuItem.itemId) {
+                    R.id.open_folder -> openFolder(context, File(item.path).parentFile!!)
+                    R.id.delete -> onDelete(item)
+                }
                 true
             }
             menu.show()
