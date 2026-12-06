@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.pm.ServiceInfo
 import android.net.Uri
 import android.os.Environment
+import android.os.storage.StorageManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.navigation.NavDeepLinkBuilder
@@ -48,7 +49,15 @@ class DownloadWorker(context: Context, params: WorkerParameters) : CoroutineWork
             // Keeps partial and thumbnail files in the app cache until the final file is moved out
             request.addOption("-P", "temp:" + tempDir.absolutePath)
             val baseFolder = if (type == "audio") Environment.DIRECTORY_MUSIC else Environment.DIRECTORY_DOWNLOADS
-            request.addOption("-P", File(Environment.getExternalStoragePublicDirectory(baseFolder), "Downloadium").absolutePath)
+            val sdCard = if (prefs.getString("location", "phone") == "sd") {
+                applicationContext.getSystemService(StorageManager::class.java).storageVolumes
+                    .firstOrNull { it.isRemovable && it.state == Environment.MEDIA_MOUNTED }
+            } else {
+                null
+            }
+            // Falls back to phone storage when no SD card is mounted
+            val root = sdCard?.directory ?: Environment.getExternalStorageDirectory()
+            request.addOption("-P", File(File(root, baseFolder), "Downloadium").absolutePath)
             if (type == "audio") {
                 request.addOption("-o", FOLDER_PRESETS[inputData.getInt("folder", 0)])
                 request.addOption("-x")

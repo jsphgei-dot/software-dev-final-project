@@ -44,6 +44,7 @@
     </string-array>
     <string name="general">General</string>
     <string name="default_type">Download type</string>
+    <string name="location">Download location</string>
     <string name="delete">Delete</string>
     <string name="delete_title">Delete download?</string>
     <string name="delete_message">This deletes the file from your phone and removes it from History.</string>
@@ -60,6 +61,14 @@
     <string-array name="audio_formats">
         <item>mp3</item>
         <item>m4a</item>
+    </string-array>
+    <string-array name="locations">
+        <item>Phone storage</item>
+        <item>SD card</item>
+    </string-array>
+    <string-array name="location_values">
+        <item>phone</item>
+        <item>sd</item>
     </string-array>
     <string-array name="types">
         <item>@string/audio</item>

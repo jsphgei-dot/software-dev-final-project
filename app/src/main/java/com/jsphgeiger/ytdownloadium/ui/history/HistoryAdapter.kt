@@ -73,9 +73,14 @@ class HistoryAdapter(private val onDelete: (HistoryItem) -> Unit) : ListAdapter<
         try {
             context.startActivity(folderIntent)
         } catch (e: ActivityNotFoundException) {
-            // The Files app opens a folder from its storage document ID which is primary plus the path under shared storage
-            val relative = folder.path.removePrefix(Environment.getExternalStorageDirectory().path + "/")
-            val uri = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:$relative")
+            // The Files app opens a folder from its storage document ID which is the volume name plus the path on it
+            val phone = Environment.getExternalStorageDirectory().path + "/"
+            val documentId = if (folder.path.startsWith(phone)) {
+                "primary:" + folder.path.removePrefix(phone)
+            } else {
+                folder.path.removePrefix("/storage/").replaceFirst("/", ":")
+            }
+            val uri = DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", documentId)
             context.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, DocumentsContract.Document.MIME_TYPE_DIR))
         }
     }

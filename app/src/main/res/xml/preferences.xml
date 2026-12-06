@@ -14,6 +14,15 @@
             app:title="@string/default_type"
             app:useSimpleSummaryProvider="true" />
 
+        <ListPreference
+            app:defaultValue="phone"
+            app:entries="@array/locations"
+            app:entryValues="@array/location_values"
+            app:key="location"
+            app:iconSpaceReserved="false"
+            app:title="@string/location"
+            app:useSimpleSummaryProvider="true" />
+
         <SwitchPreferenceCompat
             app:defaultValue="true"
             app:key="update_ytdlp"

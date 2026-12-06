@@ -2,4 +2,5 @@
 <paths>
     <external-path name="music" path="Music/Downloadium/" />
     <external-path name="downloads" path="Download/Downloadium/" />
+    <root-path name="sd_card" path="storage/" />
 </paths>
